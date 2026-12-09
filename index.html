@@ -94,8 +94,8 @@ h2::before,h2::after{content:"";flex:1;height:1px;background:linear-gradient(90d
 <p class="sub" id="sub">Ketuk satu hati setiap hari yang berhasil kita lewati.</p>
 <h2>Desember 2026</h2><div class="cal" id="c1"></div>
 <h2>Januari 2027</h2><div class="cal" id="c2"></div>
-<h2>Sinkron berdua</h2>
-<div class="sync"><p>Setelah mencentang, salin kodemu dan kirim ke pasanganmu lewat WA. Dia menempelnya di sini untuk menggabungkan.</p>
+<h2 id="synch">Sinkron berdua</h2>
+<div class="sync" id="syncbox"><p>Setelah mencentang, salin kodemu dan kirim ke pasanganmu lewat WA. Dia menempelnya di sini untuk menggabungkan.</p>
 <div class="row"><input id="mine" readonly aria-label="Kodemu"><button type="button" id="copy">Salin</button></div>
 <div class="row"><input id="theirs" placeholder="Tempel kode dari pasanganmu" aria-label="Kode pasangan"><button type="button" id="merge">Gabung</button></div>
 <p class="msg" id="msg"></p></div>
@@ -145,7 +145,7 @@ userNs.profiles([lastInfo.by]).then(function(p){var pr=p&&p[lastInfo.by];f(pr&&p
 }else f('pasanganmu');
 }
 function toggle(k){
-if(done[k])delete done[k];else done[k]={};save();render();return;
+var on=!done[k];if(on)done[k]={};else delete done[k];save();render();push(k,on);return;
 try{
 var ref=col.doc(k);
 if(done[k]){ref.delete().catch(function(){});}
@@ -162,6 +162,20 @@ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.write
 else{$('mine').select();try{document.execCommand('copy');ok();}catch(e){$('msg').textContent='Tahan kodenya lalu pilih Salin.';}}};
 $('merge').onclick=function(){var n=mergeCode($('theirs').value);
 $('msg').textContent=n<0?'Kode tidak dikenali. Pastikan diawali HM-.':(n===0?'Sudah sama, tidak ada hari baru.':'Digabung! '+n+' hari baru ikut tercentang.');if(n>=0)$('theirs').value='';};
+var DB_URL='https://cayon-08-default-rtdb.asia-southeast1.firebasedatabase.app';
+var busy=0,first=true;
+function dbUrl(){return DB_URL.replace(/\/+$/,'');}
+function push(k,on){if(!DB_URL)return;busy++;var o={};o[k]=on?true:null;
+fetch(dbUrl()+'/days.json',{method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify(o)})
+.then(function(r){if(!r.ok)throw 0;mode='shared';}).catch(function(){mode='local';}).then(function(){busy--;render();});}
+function pull(){if(!DB_URL||busy)return;
+fetch(dbUrl()+'/days.json',{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(o){
+if(busy)return;var m={};Object.keys(o||{}).forEach(function(k){if(o[k]&&btns[k])m[k]={};});
+if(first){first=false;Object.keys(done).forEach(function(k){if(!m[k]){m[k]={};push(k,true);}});}
+done=m;mode='shared';save();render();
+$('synch').style.display='none';$('syncbox').style.display='none';
+}).catch(function(){mode='local';render();});}
+if(DB_URL){pull();setInterval(pull,4000);document.addEventListener('visibilitychange',function(){if(!document.hidden)pull();});}
 render();
 })();
 </script>
