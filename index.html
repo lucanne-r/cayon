@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Hitung Mundur Berdua</title>
+<meta name="claude:search" content="Kalender hitung mundur romantis untuk berdua dari 9 Desember 2026 sampai 15 Januari 2027, bertema hati warna burgundy dan hitam. Setiap tanggal berbentuk hati yang bisa diklik untuk dicentang, dan hati besar di atas terisi seiring hari berlalu. Centangan terlihat oleh semua yang membuka halaman.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500;1,700&display=swap">
+<style>
+:root{--bg:#12040a;--wine:#5c1228;--wine2:#8a1c3a;--rose:#e0657e;--blush:#f3c9d1;--ivory:#f8ece8;--gold:#d9b26f;--mute:#b88a96;--off:#2a0a14;
+color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;color:var(--ivory);font-family:"Cormorant Garamond",Georgia,"Times New Roman",serif;font-size:1.1rem;
+background-color:var(--bg);
+background-image:radial-gradient(ellipse at 50% -5%,rgba(138,28,58,.55),transparent 60%),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72' viewBox='0 0 72 72'%3E%3Cpath transform='translate(24 24) scale(1)' fill='%23ffffff' fill-opacity='.06' d='M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z'/%3E%3C/svg%3E");
+display:flex;justify-content:center}
+main{width:100%;max-width:560px;padding:40px 20px 60px;text-align:center}
+h1{font-style:italic;font-weight:500;font-size:clamp(1.4rem,5vw,1.8rem);color:var(--blush);margin:0 0 6px}
+main{position:relative;z-index:1}
+.rain{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+.rain i{position:absolute;bottom:-40px;width:var(--s);height:var(--s);background:var(--c);opacity:var(--o);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z'/%3E%3C/svg%3E") center/contain no-repeat;animation:up var(--t) linear var(--d) infinite}
+@keyframes up{to{transform:translate3d(var(--x),-118vh,0) rotate(var(--r))}}
+@media (prefers-reduced-motion:reduce){.rain{display:none}}
+.hero{margin:14px auto 0}
+.num{display:flex;flex-direction:column;align-items:center}
+.num b{font-size:clamp(6.5rem,32vw,10.5rem);line-height:.85;font-weight:700;color:var(--ivory);font-variant-numeric:lining-nums;text-shadow:0 0 30px rgba(224,101,126,.5),0 3px 0 var(--wine2)}
+.num span{font-style:italic;font-size:1.45rem;color:var(--blush);margin-top:10px}
+.num span::before,.num span::after{content:"\2665";color:var(--rose);font-size:.7em;font-style:normal;margin:0 .7em}
+.fin .num b,.fin .num span{display:none}
+.fin .num::after{content:"Hari yang kita tunggu tiba";font-style:italic;font-weight:700;font-size:1.9rem;text-align:center;padding:0 10%}
+.sub{color:var(--mute);margin:18px 0 4px;font-size:1.05rem}
+h2{font-style:italic;font-weight:700;font-size:1.35rem;color:var(--blush);margin:30px 0 12px;display:flex;align-items:center;gap:12px}
+h2::before,h2::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--wine2),transparent)}
+.cal{display:grid;grid-template-columns:repeat(auto-fill,minmax(58px,1fr));gap:6px;justify-items:center}
+.cal button{position:relative;width:100%;max-width:70px;aspect-ratio:1;border:0;background:none;padding:0;cursor:pointer;color:var(--mute);font:inherit}
+.cal button svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.cal button path{fill:var(--off);stroke:var(--wine2);stroke-width:.8;transition:fill .25s,stroke .25s}
+.cal button span{position:absolute;inset:0;display:grid;place-items:center;padding-bottom:7%;font-weight:700;font-size:1.05rem;font-variant-numeric:lining-nums}
+.cal button.on path{fill:var(--rose);stroke:var(--blush)}
+.cal button.on{color:var(--bg)}
+.cal button.goal path{stroke:var(--gold);stroke-width:1.4}
+.cal button.goal{color:var(--gold)}
+.cal button.goal.on path{fill:var(--gold);stroke:var(--gold)}
+.cal button.goal.on{color:var(--bg)}
+.cal button.today::before{content:"";position:absolute;left:50%;bottom:-3px;width:6px;height:6px;margin-left:-3px;border-radius:50%;background:var(--gold)}
+.cal button:focus-visible{outline:2px solid var(--gold);outline-offset:2px;border-radius:12px}
+.cal button.pop svg{animation:pop .35s ease}
+@keyframes pop{50%{transform:scale(1.25)}}
+.sync p{color:var(--mute);font-size:1rem;margin:0 0 12px}.sync .row{display:flex;gap:8px;margin-bottom:10px}
+.sync input{flex:1;min-width:0;background:var(--off);color:var(--ivory);border:1px solid var(--wine2);border-radius:10px;padding:10px 12px;font:inherit;font-size:1rem}
+.sync button{background:var(--wine2);color:var(--ivory);border:0;border-radius:10px;padding:10px 18px;font:inherit;font-weight:700;cursor:pointer}
+.sync button:focus-visible,.sync input:focus-visible{outline:2px solid var(--gold);outline-offset:2px}.sync .msg{min-height:1.3em;color:var(--blush);font-style:italic;margin:4px 0 0}
+.note{font-style:italic;color:var(--mute);margin-top:26px;min-height:1.4em;font-size:1rem}
+.scene{width:min(88vw,340px);margin:20px auto 0}.scene svg{display:block;width:100%;height:auto;filter:drop-shadow(0 8px 22px rgba(138,28,58,.35))}.fh{transform-box:fill-box;transform-origin:center;animation:fl 3s ease-in-out infinite}@keyframes fl{50%{transform:translateY(-5px) scale(1.08)}}@media (prefers-reduced-motion:reduce){.fh{animation:none}}
+@media (prefers-reduced-motion:reduce){.hero .beat,.cal button.pop svg{animation:none}.hero #cr{transition:none}}
+</style>
+</head>
+<body>
+<div class="rain" id="rain" aria-hidden="true"></div>
+<main id="app">
+<h1>Menuju 15 Januari 2027</h1>
+<div class="hero"><div class="num"><b id="left">0</b><span>hari lagi</span></div></div>
+<div class="scene"><svg viewBox="0 0 320 226" role="img" aria-label="Ilustrasi sepasang kekasih bergandengan tangan">
+<ellipse cx="160" cy="216" rx="118" ry="8" fill="#000" opacity=".35"/>
+<g transform="translate(146 6) scale(1.2)"><path class="fh" fill="#e0657e" d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></g>
+<circle cx="40" cy="60" r="2.5" fill="#d9b26f"/><circle cx="284" cy="52" r="3" fill="#d9b26f"/><circle cx="290" cy="150" r="2" fill="#d9b26f"/>
+<path d="M163 90C160 150 168 172 180 178L250 178C262 172 270 150 267 90Z" fill="#3a1226"/>
+<rect x="198" y="192" width="10" height="18" rx="4" fill="#f8dccb"/><rect x="222" y="192" width="10" height="18" rx="4" fill="#f8dccb"/>
+<rect x="195" y="205" width="16" height="8" rx="4" fill="#8a1c3a"/><rect x="219" y="205" width="16" height="8" rx="4" fill="#8a1c3a"/>
+<path d="M192 138L238 138L252 196L178 196Z" fill="#f3c9d1"/>
+<path d="M205 138L215 150L225 138Z" fill="#e0657e"/>
+<path d="M196 152L160 162" stroke="#f3c9d1" stroke-width="10" stroke-linecap="round"/>
+<rect x="88" y="192" width="12" height="18" rx="4" fill="#1c0a10"/><rect x="110" y="192" width="12" height="18" rx="4" fill="#1c0a10"/>
+<rect x="85" y="205" width="18" height="8" rx="4" fill="#f8ece8"/><rect x="107" y="205" width="18" height="8" rx="4" fill="#f8ece8"/>
+<rect x="84" y="136" width="42" height="62" rx="15" fill="#8a1c3a"/><path d="M96 136L105 150L114 136Z" fill="#f8ece8"/>
+<path d="M122 150L158 162" stroke="#8a1c3a" stroke-width="10" stroke-linecap="round"/>
+<circle cx="160" cy="162" r="7" fill="#f8dccb"/>
+<circle cx="105" cy="88" r="46" fill="#f8dccb"/>
+<path d="M59 86C56 40 98 28 120 36C148 42 156 66 151 86C142 68 130 58 112 62L98 50L92 64C76 62 66 72 59 86Z" fill="#1a0a10"/>
+<ellipse cx="88" cy="94" rx="7" ry="10" fill="#2a0f1a"/><ellipse cx="122" cy="94" rx="7" ry="10" fill="#2a0f1a"/>
+<circle cx="86" cy="90" r="3" fill="#fff"/><circle cx="120" cy="90" r="3" fill="#fff"/><circle cx="90" cy="98" r="1.5" fill="#fff"/><circle cx="124" cy="98" r="1.5" fill="#fff"/>
+<ellipse cx="76" cy="108" rx="8" ry="4.5" fill="#f08a9b" opacity=".65"/><ellipse cx="134" cy="108" rx="8" ry="4.5" fill="#f08a9b" opacity=".65"/>
+<path d="M99 112Q105 119 111 112" stroke="#7a2a3a" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+<circle cx="215" cy="88" r="46" fill="#f8dccb"/>
+<path d="M169 88C166 42 205 30 228 36C256 42 264 66 261 88C254 72 244 64 232 64L218 52L210 66C190 62 178 72 169 88Z" fill="#3a1226"/>
+<g transform="translate(172 48) scale(.9)"><path fill="#e0657e" d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></g>
+<ellipse cx="198" cy="94" rx="8" ry="11" fill="#5c1228"/><ellipse cx="232" cy="94" rx="8" ry="11" fill="#5c1228"/>
+<circle cx="196" cy="90" r="3.5" fill="#fff"/><circle cx="230" cy="90" r="3.5" fill="#fff"/><circle cx="200" cy="98" r="1.6" fill="#fff"/><circle cx="234" cy="98" r="1.6" fill="#fff"/>
+<path d="M189 83L184 80M241 83L246 80" stroke="#3a1226" stroke-width="2" stroke-linecap="round"/>
+<ellipse cx="186" cy="108" rx="8" ry="4.5" fill="#f08a9b" opacity=".65"/><ellipse cx="244" cy="108" rx="8" ry="4.5" fill="#f08a9b" opacity=".65"/>
+<path d="M209 112Q215 119 221 112" stroke="#7a2a3a" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+</svg></div>
+<p class="sub" id="sub">Ketuk satu hati setiap hari yang berhasil kita lewati.</p>
+<h2>Desember 2026</h2><div class="cal" id="c1"></div>
+<h2>Januari 2027</h2><div class="cal" id="c2"></div>
+<h2>Sinkron berdua</h2>
+<div class="sync"><p>Setelah mencentang, salin kodemu dan kirim ke pasanganmu lewat WA. Dia menempelnya di sini untuk menggabungkan.</p>
+<div class="row"><input id="mine" readonly aria-label="Kodemu"><button type="button" id="copy">Salin</button></div>
+<div class="row"><input id="theirs" placeholder="Tempel kode dari pasanganmu" aria-label="Kode pasangan"><button type="button" id="merge">Gabung</button></div>
+<p class="msg" id="msg"></p></div>
+<p class="note" id="note"></p>
+</main>
+<script>
+(function(){
+var $=function(x){return document.getElementById(x)};
+var days=[],done={},btns={},col=null,myId=null,userNs=null,mode='local',lastInfo=null;
+var MON=['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'];
+var HEART='M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z';
+function key(d){var m=d.getMonth()+1,x=d.getDate();return d.getFullYear()+'-'+(m<10?'0':'')+m+'-'+(x<10?'0':'')+x}
+var todayKey=key(new Date());
+var rain=$('rain'),cols=['#e0657e','#8a1c3a','#f3c9d1','#5c1228','#d9b26f'];
+for(var j=0;j<36;j++){var h=document.createElement('i'),s=8+Math.random()*22;
+h.style.cssText='left:'+(Math.random()*100)+'%;--s:'+s+'px;--c:'+cols[j%cols.length]+';--o:'+(.2+Math.random()*.45)+';--t:'+(16+Math.random()*18)+'s;--d:-'+(Math.random()*34)+'s;--x:'+(Math.random()*80-40)+'px;--r:'+(Math.random()*90-45)+'deg';rain.appendChild(h);}
+for(var i=0;i<=37;i++)days.push(new Date(2026,11,9+i));
+days.forEach(function(d,i){
+var k=key(d),b=document.createElement('button');
+b.type='button';b.setAttribute('aria-pressed','false');
+b.setAttribute('aria-label',d.getDate()+' '+MON[d.getMonth()]+' '+d.getFullYear());
+b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+HEART+'"/></svg><span>'+d.getDate()+'</span>';
+if(k===todayKey)b.classList.add('today');
+if(i===days.length-1)b.classList.add('goal');
+b.onclick=function(){b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop');toggle(k)};
+btns[k]=b;$(d.getMonth()===11?'c1':'c2').appendChild(b);
+});
+function render(){
+var n=0;
+days.forEach(function(d){var k=key(d),on=!!done[k];if(on)n++;
+btns[k].classList.toggle('on',on);btns[k].setAttribute('aria-pressed',on?'true':'false');});
+var left=days.length-n;
+$('left').textContent=left;$('mine').value=enc();
+$('app').classList.toggle('fin',left===0);
+$('sub').textContent=n+' dari '+days.length+' hari sudah kita lewati.';
+document.title=left+' hari lagi menuju 15 Januari';
+lastNote();
+}
+function lastNote(){
+var el=$('note');
+if(mode==='local'){el.textContent='Centangan tersimpan di HP ini. Pakai kode di bawah untuk sinkron.';return;}
+if(!lastInfo){el.textContent='Centangan langsung terlihat oleh kalian berdua.';return;}
+var f=function(n){el.textContent='Terakhir dicentang oleh '+n+', untuk '+lastInfo.d+'.';};
+if(lastInfo.by&&lastInfo.by===myId){f('kamu');return;}
+if(userNs&&userNs.profiles&&lastInfo.by){
+userNs.profiles([lastInfo.by]).then(function(p){var pr=p&&p[lastInfo.by];f(pr&&pr.name?pr.name:'pasanganmu');}).catch(function(){f('pasanganmu')});
+}else f('pasanganmu');
+}
+function toggle(k){
+if(done[k])delete done[k];else done[k]={};save();render();return;
+try{
+var ref=col.doc(k);
+if(done[k]){ref.delete().catch(function(){});}
+else{ref.set({k:k,by:myId||'',at:Date.now()}).catch(function(){$('note').textContent='Tidak bisa menyimpan. Minta izin edit ke pemilik halaman.';});}
+}catch(e){}
+}
+var KEY='hitung-mundur-2027';
+function save(){try{localStorage.setItem(KEY,JSON.stringify(Object.keys(done)));}catch(e){}}
+try{JSON.parse(localStorage.getItem(KEY)||'[]').forEach(function(k){if(btns[k])done[k]={};});}catch(e){}
+function enc(){var bits=days.map(function(d){return done[key(d)]?'1':'0'}).join('');while(bits.length%4)bits+='0';var h='';for(var i=0;i<bits.length;i+=4)h+=parseInt(bits.substr(i,4),2).toString(16);return 'HM-'+h;}
+function mergeCode(txt){var m=/HM-([0-9a-f]{10})/i.exec(txt||'');if(!m)return -1;var bits='';m[1].split('').forEach(function(c){var x=parseInt(c,16).toString(2);bits+=('0000'+x).slice(-4);});var added=0;days.forEach(function(d,i){var k=key(d);if(bits.charAt(i)==='1'&&!done[k]){done[k]={};added++;}});save();render();return added;}
+$('copy').onclick=function(){var v=$('mine').value;var ok=function(){$('msg').textContent='Kode disalin. Kirim ke pasanganmu lewat WA.'};
+if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(v).then(ok,function(){$('mine').select();$('msg').textContent='Tahan kodenya lalu pilih Salin.'});}
+else{$('mine').select();try{document.execCommand('copy');ok();}catch(e){$('msg').textContent='Tahan kodenya lalu pilih Salin.';}}};
+$('merge').onclick=function(){var n=mergeCode($('theirs').value);
+$('msg').textContent=n<0?'Kode tidak dikenali. Pastikan diawali HM-.':(n===0?'Sudah sama, tidak ada hari baru.':'Digabung! '+n+' hari baru ikut tercentang.');if(n>=0)$('theirs').value='';};
+render();
+})();
+</script>
+</body>
+</html>
